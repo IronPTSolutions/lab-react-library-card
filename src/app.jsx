@@ -1,9 +1,10 @@
-import { Routes, Route } from "react-router";
+import useAuthContext from "./hooks/use-auth-context";
+import { Routes, Route, Navigate } from "react-router";
 import PrivateRoute from "./components/private-route";
 import Home from "./pages/home";
 import Login from "./pages/login";
 export default function App() {
-  // TODO 3.3 Si ya hay sesión, redirige desde /login a / con Navigate y replace.
+  const { isAuthenticated } = useAuthContext();
   return (
     <main>
       <header>
@@ -13,7 +14,10 @@ export default function App() {
         Biblioteca Alba
       </header>
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/login"
+          element={isAuthenticated ? <Navigate to="/" replace /> : <Login />}
+        />
         <Route element={<PrivateRoute />}>
           <Route path="/" element={<Home />} />
         </Route>
