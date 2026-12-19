@@ -4,6 +4,9 @@ import { BrowserRouter } from "react-router";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./index.css";
 import App from "./app";
+import AuthContext from "./contexts/auth-context";
+
+
 const root = createRoot(document.getElementById("root"));
 async function start() {
   const { worker } = await import("./mocks/browser");
@@ -12,7 +15,9 @@ async function start() {
   root.render(
     <StrictMode>
       <BrowserRouter>
-        <App />
+        <AuthContext.Provider>
+          <App />
+        </AuthContext.Provider>
       </BrowserRouter>
     </StrictMode>,
   );
