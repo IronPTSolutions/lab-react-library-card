@@ -4,15 +4,17 @@ import { BrowserRouter } from "react-router";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./index.css";
 import App from "./app";
+import AuthProvider from "./components/auth-provider";
 const root = createRoot(document.getElementById("root"));
 async function start() {
   const { worker } = await import("./mocks/browser");
   await worker.start({ onUnhandledRequest: "bypass" });
-  // TODO 1.3 Envuelve App con AuthProvider dentro del router.
   root.render(
     <StrictMode>
       <BrowserRouter>
-        <App />
+          <AuthProvider>
+            <App />
+          </AuthProvider>
       </BrowserRouter>
     </StrictMode>,
   );
