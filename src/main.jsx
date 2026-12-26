@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./index.css";
 import App from "./app";
-import AuthContext from "./contexts/auth-context";
+import AuthProvider from "./components/auth-provider";
 
 
 const root = createRoot(document.getElementById("root"));
@@ -15,9 +15,9 @@ async function start() {
   root.render(
     <StrictMode>
       <BrowserRouter>
-        <AuthContext.Provider>
+        <AuthProvider>
           <App />
-        </AuthContext.Provider>
+        </AuthProvider>
       </BrowserRouter>
     </StrictMode>,
   );
