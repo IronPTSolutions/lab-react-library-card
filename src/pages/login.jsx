@@ -3,7 +3,7 @@ import useAuthContext from "../hooks/use-auth-context";
 export default function Login() {
   // TODO 3.1 Sustituye esta función provisional por login del hook.
   
-  const login = useAuthContext().login()
+  const login = useAuthContext().login
 
   return (
     <section>

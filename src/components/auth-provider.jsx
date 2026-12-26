@@ -6,7 +6,7 @@ function AuthProvider ({children}) {
     const [accessToken, setAccessToken] = useState(null)
     const [currentUser, setCurrentUser] = useState(null)
 
-    const isAthenticated = Boolean(accessToken)
+    const isAuthenticated = Boolean(accessToken)
 
     async function login(values) {
         const data = await authService.login(values);
@@ -16,14 +16,14 @@ function AuthProvider ({children}) {
     }
 
     async function logout() {
-        await authService.login(accessToken);
+        await authService.logout(accessToken);
 
         setAccessToken(null)
         setCurrentUser(null)
     }
 
     return (
-        <AuthContext.Provider value={{isAthenticated, currentUser, login, logout}}> {children} </AuthContext.Provider>
+        <AuthContext.Provider value={{isAuthenticated, currentUser, login, logout}}> {children} </AuthContext.Provider>
     )
 }
 
